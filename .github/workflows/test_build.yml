@@ -15,7 +15,6 @@ jobs:
   Filesystem_scan:
     name: Scan Filesystem
     runs-on: ubuntu-latest
-    if: github.event.workflow_run.conclusion == 'success'
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -30,7 +29,8 @@ jobs:
           exit-code: '1'
   Security_test: 
     runs-on: ubuntu-latest
-    timeout-minutes: 2 
+    timeout-minutes: 2
+    needs: Filesystem_scan 
     steps:
       - name: checkout repo 
         uses: actions/checkout@v4 
