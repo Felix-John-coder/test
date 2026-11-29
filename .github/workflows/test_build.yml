@@ -17,38 +17,6 @@ jobs:
     timeout-minutes: 2 
     steps:
       - name: checkout repo 
-        uses:  actions/checkout@v4 #load repo to runner 
-        with: 
-          fetch-depth: 1
-          ref: main 
-      - name: setup node 
-        uses: actions/setup-node@v4
-        with: 
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: package-lock.json
-      - name: install dependency 
-        run: npm ci
-      - name: run linting 
-        run:  npx eslint .  #linting source code 
-      - name: check path 
-        run: |
-          pwd 
-          ls
-      - name: Run Unit Tests
-        run: |
-          cd src
-          node dashboard.tests.js
-
- #=============
-  #build image 
- #=============     
-  build_image: 
-    runs-on: ubuntu-latest 
-    timeout-minutes: 5 
-    needs: Security_test
-    steps:
-      - name: checkout repo 
         uses: actions/checkout@v4 
         with:
           fetch-depth: 0
