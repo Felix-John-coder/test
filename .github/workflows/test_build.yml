@@ -12,6 +12,22 @@ concurrency:
   group: pipeline
   cancel-in-progress: false 
 jobs:
+  Filesystem_scan:
+    name: Scan Filesystem
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run filesystem scan
+        uses: aquasecurity/trivy-action@v0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          exit-code: '1'
   Security_test: 
     runs-on: ubuntu-latest
     timeout-minutes: 2 
